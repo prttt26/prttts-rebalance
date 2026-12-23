@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
@@ -97,7 +98,7 @@ public static class IceLancePatch
             // 该 var 只负责卡面显示，实际伤害在这里显式算。
             decimal damage = FrostChanneledThisCombat(card) * OrbsGranted;
 
-            await DamageCmd.Attack(damage).FromCard(card).Targeting(cardPlay.Target)
+            await DamageCmd.Attack(damage).FromCardCompat(card, cardPlay).Targeting(cardPlay.Target)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
         }
@@ -117,9 +118,9 @@ public static class IceLancePatch
             translations[key] = SimpleLoc.TrySimplify(LocManager.Instance.Language switch
             {
                 "zhs" or "zht" or "zh" =>
-                    "#获得 3 个*寒冰*充能球，然后造成 {CD} 点伤害（本场战斗每生成 1 个寒冰充能球提供 2 点）。",
+                    "#获得 3 个*寒冰*充能球，然后造成 !CD! 点伤害（本场战斗每生成 1 个寒冰充能球提供 2 点）。",
                 _ =>
-                    "#Channel 3 *Frost* orbs, then deal {CD} damage (2 per Frost orb Channeled this combat).",
+                    "#Channel 3 *Frost* orbs, then deal !CD! damage (2 per Frost orb Channeled this combat).",
             });
         }
     }

@@ -101,9 +101,9 @@ public static class SqueezePatch
             translations[key] = SimpleLoc.TrySimplify(LocManager.Instance.Language switch
             {
                 "zhs" or "zht" or "zh" =>
-                    "#奥斯提造成 {CD} 点伤害。你的牌组中每有一张奥斯提攻击牌（含此卡），额外造成 {ExtraDamage} 点。",
+                    "#奥斯提造成 !CD! 点伤害。你的牌组中每有一张奥斯提攻击牌（含此卡），额外造成 !ExtraDamage! 点。",
                 _ =>
-                    "#Osty deals {CD} damage. Deals {ExtraDamage} more for each Osty Attack in your deck, including this one.",
+                    "#Osty deals !CD! damage. Deals !ExtraDamage! more for each Osty Attack in your deck, including this one.",
             });
         }
     }

@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Relics;
 using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Cards.Defect;
 using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Cards.Ironclad;
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Cards.Silent;
 
 namespace Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Patches;
 
@@ -40,6 +41,10 @@ public static class AncientRelicPatch
         {
             __result[ModelDb.Card<Bash>().Id] = ModelDb.Card<Reaper>();
             __result[ModelDb.Card<Dualcast>().Id] = ModelDb.Card<BootstrapLoop>();
+            // 猎人：原版「中和 → 压制」换成「生存者 → 全神贯注」。必须删掉中和这一项——
+            // 原版按卡组顺序取第一张命中的牌，两项并存时变哪张就看运气。
+            __result.Remove(ModelDb.Card<Neutralize>().Id);
+            __result[ModelDb.Card<Survivor>().Id] = ModelDb.Card<Concentrate>();
         }
     }
 

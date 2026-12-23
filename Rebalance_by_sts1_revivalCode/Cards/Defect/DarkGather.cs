@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -38,7 +39,7 @@ public sealed class DarkGather() : Rebalance_by_sts1_revivalCard(0, CardType.Ski
         {
             // 每轮都重新取一次：期间可能有球被激发或新增，用快照会触发到已经不在队里的球。
             foreach (var orb in Owner.PlayerCombatState.OrbQueue.Orbs.OfType<DarkOrb>().ToList())
-                await OrbCmd.Passive(choiceContext, orb, null);
+                await GameCompat.OrbPassive(choiceContext, orb, null);
         }
     }
 

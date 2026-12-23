@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -29,7 +30,7 @@ public sealed class Reaper() : Rebalance_by_sts1_revivalCard(2, CardType.Attack,
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this)
+        var attack = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCardCompat(this, cardPlay)
             .TargetingAllOpponents(CombatState)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

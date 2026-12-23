@@ -24,8 +24,6 @@ public static class CardPoolPatches
         private static readonly HashSet<Type> Removed =
         [
             typeof(Cinder),   // 余烬
-            typeof(Stomp),    // 踩踏
-            typeof(Bully),    // 欺凌
             typeof(EvilEye),  // 邪眼
             typeof(Break),    // 破击（先古）
         ];

@@ -109,16 +109,39 @@ public static class ForgottenRitualPatch
     /// <summary>
     /// 条件自身消耗。必须走这里而不是在 OnPlay 里设 ExhaustOnNextPlay——
     /// OnPlayWrapper 是先算好去向的堆再调 OnPlay，OnPlay 里改已经晚了一步。
-    /// GetResultPileTypeForCardPlay 声明在 CardModel 上，故 patch 基类再判类型。
+    /// 该方法声明在 CardModel 上，故 patch 基类再判类型。
+    ///
+    /// 两个分支的方法不同，各写一个补丁，Prepare 只放行当前版本存在的那个：
+    ///   主分支  GetResultPileTypeForCardPlay() → PileType
+    ///   0.113+  GetResultLocationForCardPlay() → CardLocation（堆 + 玩家 + 位置）
     /// </summary>
-    [HarmonyPatch(typeof(CardModel), "GetResultPileTypeForCardPlay")]
+    [HarmonyPatch(typeof(CardModel), LegacyMethod)]
     private static class ResultPile
     {
+        private const string LegacyMethod = "GetResultPileTypeForCardPlay";
+
+        private static bool Prepare() => AccessTools.DeclaredMethod(typeof(CardModel), LegacyMethod) != null;
+
         [HarmonyPostfix]
         private static void Postfix(CardModel __instance, ref PileType __result)
         {
             if (__instance is ForgottenRitual && WasCardExhaustedThisTurn(__instance))
                 __result = PileType.Exhaust;
+        }
+    }
+
+    [HarmonyPatch(typeof(CardModel), LocationMethod)]
+    private static class ResultLocation
+    {
+        private const string LocationMethod = "GetResultLocationForCardPlay";
+
+        private static bool Prepare() => AccessTools.DeclaredMethod(typeof(CardModel), LocationMethod) != null;
+
+        [HarmonyPostfix]
+        private static void Postfix(CardModel __instance, ref CardLocation __result)
+        {
+            if (__instance is ForgottenRitual && WasCardExhaustedThisTurn(__instance))
+                __result.pileType = PileType.Exhaust;
         }
     }
 
@@ -165,9 +188,9 @@ public static class ForgottenRitualPatch
             translations[key] = SimpleLoc.TrySimplify(LocManager.Instance.Language switch
             {
                 "zhs" or "zht" or "zh" =>
-                    "#获得 {B} 点*格挡*。此卡被*消耗*时，获得 [E?]。若本回合消耗过卡牌，此卡在打出时消耗。",
+                    "#获得 !B! 点*格挡*。此卡被*消耗*时，获得 [E?]。若本回合消耗过卡牌，此卡在打出时消耗。",
                 _ =>
-                    "#Gain {B} *Block*. When this card is *Exhausted*, gain [E?]. If a card was Exhausted this turn, this card Exhausts when played.",
+                    "#Gain !B! *Block*. When this card is *Exhausted*, gain [E?]. If a card was Exhausted this turn, this card Exhausts when played.",
             });
         }
     }

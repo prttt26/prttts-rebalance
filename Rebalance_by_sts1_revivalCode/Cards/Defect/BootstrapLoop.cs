@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -34,7 +35,7 @@ public sealed class BootstrapLoop() : Rebalance_by_sts1_revivalCard(1, CardType.
 
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
 
-        await OrbCmd.Passive(choiceContext, evoked, null);
+        await GameCompat.OrbPassive(choiceContext, evoked, null);
 
         // 激发两次：第一次 dequeue:false 保留在队里，最后一次才真正出队——照搬 Quadcast 的写法。
         await OrbCmd.EvokeNext(choiceContext, Owner, dequeue: false);

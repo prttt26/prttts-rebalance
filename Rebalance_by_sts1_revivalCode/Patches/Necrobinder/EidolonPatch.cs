@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
@@ -65,7 +66,7 @@ public static class EidolonPatch
             int exhausted = 0;
             foreach (var c in hand)
             {
-                await CardCmd.Exhaust(choiceContext, c);
+                await GameCompat.Exhaust(choiceContext, c);
                 exhausted++;
             }
 

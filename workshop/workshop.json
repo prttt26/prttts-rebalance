@@ -2,7 +2,7 @@
   "title": "prttt's Rebalance",
   "description": "",
   "visibility": "public",
-  "changeNote": "",
+  "changeNote": "v0.1.4 — Works with game v0.111 (fixes the mod failing to load after the update) on both main and public-beta. Searing Blow removed; Stomp returns to the Ironclad pool. New Silent Ancient card Concentrate: Archaic Tooth now transforms Survivor into Concentrate instead of Neutralize into Suppress. / 适配游戏 v0.111（修复更新后 Mod 失效），主分支与测试分支共用。移除灼热攻击，踩踏回到战士卡池。新增猎人先古牌全神贯注：古老牙齿改为将生存者转化为全神贯注，不再将中和转化为压制。",
   "tags": [],
   "dependencies": [3737335127],
   "contentDescriptors": []

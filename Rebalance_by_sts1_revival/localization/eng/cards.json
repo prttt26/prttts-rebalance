@@ -30,13 +30,13 @@
   "REBALANCE_BY_STS1_REVIVAL-DAY_NIGHT_CYCLE.description": "Swap your {energyPrefix:energyIcons(1)} and {singleStarIcon}.",
 
   "REBALANCE_BY_STS1_REVIVAL-FOLLOW_UP.title": "Follow Up",
-  "REBALANCE_BY_STS1_REVIVAL-FOLLOW_UP.description": "#Deal {D} damage. Forge {Forge}. If you played a *Sovereign Blade* this turn, gain [E] and draw 1 card.",
+  "REBALANCE_BY_STS1_REVIVAL-FOLLOW_UP.description": "#Deal !D! damage. Forge {Forge}. If you played a *Sovereign Blade* this turn, gain [E] and draw 1 card.",
 
   "REBALANCE_BY_STS1_REVIVAL-COLLECT_SOULS.title": "Collect Souls",
   "REBALANCE_BY_STS1_REVIVAL-COLLECT_SOULS.description": "{IfUpgraded:show:Put as many [gold]Souls[/gold] as possible from your discard and draw piles into your hand, then add another Soul to your hand.|Put as many [gold]Souls[/gold] as possible from your discard and draw piles into your hand.}",
 
   "REBALANCE_BY_STS1_REVIVAL-IGNITE_SOUL.title": "Ignite Soul",
-  "REBALANCE_BY_STS1_REVIVAL-IGNITE_SOUL.description": "Gain {Block} [gold]Block[/gold]. Turn all [gold]Souls[/gold] in your hand into {IfUpgraded:show:[gold]Fuel+[/gold]|[gold]Fuel[/gold]}.",
+  "REBALANCE_BY_STS1_REVIVAL-IGNITE_SOUL.description": "Gain {Block:diff()} [gold]Block[/gold]. Turn all [gold]Souls[/gold] in your hand into {IfUpgraded:show:[gold]Fuel+[/gold]|[gold]Fuel[/gold]}.",
 
   "REBALANCE_BY_STS1_REVIVAL-RECURSION.title": "Recursion",
   "REBALANCE_BY_STS1_REVIVAL-RECURSION.description": "#Evoke your rightmost orb, then Channel a copy of it.",
@@ -57,23 +57,21 @@
   "REBALANCE_BY_STS1_REVIVAL-CORE_SURGE.description": "#Gain {ArtifactPower} *Artifact*.",
 
   "REBALANCE_BY_STS1_REVIVAL-UNLOAD.title": "Unload",
-  "REBALANCE_BY_STS1_REVIVAL-UNLOAD.description": "#Deal {D} damage. Discard your hand, then draw -that many-+that many plus one+ cards.",
+  "REBALANCE_BY_STS1_REVIVAL-UNLOAD.description": "#Deal !D! damage. Discard your hand, then draw -that many-+that many plus one+ cards.",
 
   "REBALANCE_BY_STS1_REVIVAL-PAWN_SACRIFICE.title": "Pawn Sacrifice",
   "REBALANCE_BY_STS1_REVIVAL-PAWN_SACRIFICE.description": "#Discard 2 cards. Next turn, gain [E?].",
 
-  "REBALANCE_BY_STS1_REVIVAL-REAPER.title": "Reaper",
-  "REBALANCE_BY_STS1_REVIVAL-REAPER.description": "#Deal {D} damage to ALL enemies. Heal HP equal to unblocked damage dealt.",
+  "REBALANCE_BY_STS1_REVIVAL-CONCENTRATE.title": "Concentrate",
+  "REBALANCE_BY_STS1_REVIVAL-CONCENTRATE.description": "#Gain !B! *Block*. Discard 2 cards. Gain [E?].",
 
-  "REBALANCE_BY_STS1_REVIVAL-SEARING_BLOW.title": "Searing Blow",
-  "REBALANCE_BY_STS1_REVIVAL-SEARING_BLOW.description": "#Deal {D} damage. Can be upgraded any number of times.",
+  "REBALANCE_BY_STS1_REVIVAL-REAPER.title": "Reaper",
+  "REBALANCE_BY_STS1_REVIVAL-REAPER.description": "#Deal !D! damage to ALL enemies. Heal HP equal to unblocked damage dealt.",
 
   "REBALANCE_BY_STS1_REVIVAL-RECKLESS_CHARGE.title": "Reckless Charge",
-  "REBALANCE_BY_STS1_REVIVAL-RECKLESS_CHARGE.description": "#Deal {D} damage. Shuffle a *Dazed* into your draw pile.",
+  "REBALANCE_BY_STS1_REVIVAL-RECKLESS_CHARGE.description": "#Deal !D! damage. Shuffle a *Dazed* into your draw pile.",
 
-  "REBALANCE_BY_STS1_REVIVAL-WILD_STRIKE.title": "Wild Strike",
-  "REBALANCE_BY_STS1_REVIVAL-WILD_STRIKE.description": "#Deal {D} damage. Shuffle a *Wound* into your draw pile.",
 
   "REBALANCE_BY_STS1_REVIVAL-TALK_TO_THE_HAND.title": "Talk to the Hand",
-  "REBALANCE_BY_STS1_REVIVAL-TALK_TO_THE_HAND.description": "#Deal {D} damage. Whenever you attack this enemy, gain {TalkToTheHandPower} *Block*."
+  "REBALANCE_BY_STS1_REVIVAL-TALK_TO_THE_HAND.description": "#Deal !D! damage. Whenever you attack this enemy, gain {TalkToTheHandPower} *Block*."
 }

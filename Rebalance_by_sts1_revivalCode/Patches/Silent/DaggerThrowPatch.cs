@@ -1,3 +1,4 @@
+using Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Compat;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -63,7 +64,7 @@ public static class DaggerThrowPatch
             ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
             var daggerColor = new Color("#b1ccca");
-            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard(card).Targeting(cardPlay.Target)
+            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCardCompat(card, cardPlay).Targeting(cardPlay.Target)
                 .WithAttackerFx(() => NDaggerSprayFlurryVfx.Create(card.Owner.Creature, daggerColor, goingRight: true))
                 .WithHitVfxNode((Creature t) => NDaggerSprayImpactVfx.Create(t, daggerColor, goingRight: true))
                 .Execute(choiceContext);
@@ -92,14 +93,14 @@ public static class DaggerThrowPatch
                 is not Dictionary<string, string> translations) return;
 
             // 抽弃张数随升级变化，所以用 {IfUpgraded:show:升级态|常态}（升级态在前）。
-            // 不加 '#' 前缀以跳过 SimpleLoc，故变量要写全名 {Damage}。
+            // 不加 '#' 前缀以跳过 SimpleLoc，故变量要写全名并带 :diff()，否则预览不计力量等加成。
             string key = ModelDb.Card<DaggerThrow>().Id.Entry + ".description";
             translations[key] = LocManager.Instance.Language switch
             {
                 "zhs" or "zht" or "zh" =>
-                    "造成 {Damage} 点伤害。抽 {IfUpgraded:show:2|1} 张牌，然后弃 {IfUpgraded:show:2|1} 张牌。",
+                    "造成 {Damage:diff()} 点伤害。抽 {IfUpgraded:show:2|1} 张牌，然后弃 {IfUpgraded:show:2|1} 张牌。",
                 _ =>
-                    "Deal {Damage} damage. Draw {IfUpgraded:show:2|1} card(s), then discard {IfUpgraded:show:2|1} card(s).",
+                    "Deal {Damage:diff()} damage. Draw {IfUpgraded:show:2|1} card(s), then discard {IfUpgraded:show:2|1} card(s).",
             };
         }
     }

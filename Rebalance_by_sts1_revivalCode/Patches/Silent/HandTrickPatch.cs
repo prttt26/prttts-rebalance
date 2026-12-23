@@ -84,9 +84,9 @@ public static class HandTrickPatch
             translations[key] = SimpleLoc.TrySimplify(LocManager.Instance.Language switch
             {
                 "zhs" or "zht" or "zh" =>
-                    "#获得 {B} 点*格挡*。选择手牌中一张技能牌，使其获得-本回合-+永久+*奇巧*。",
+                    "#获得 !B! 点*格挡*。选择手牌中一张技能牌，使其获得-本回合-+永久+*奇巧*。",
                 _ =>
-                    "#Gain {B} *Block*. Choose a Skill in your hand; it gains *Sly* -this turn-+permanently+.",
+                    "#Gain !B! *Block*. Choose a Skill in your hand; it gains *Sly* -this turn-+permanently+.",
             });
         }
     }

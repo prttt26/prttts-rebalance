@@ -77,8 +77,8 @@ public static class UntouchablePatch
             string key = ModelDb.Card<Untouchable>().Id.Entry + ".description";
             translations[key] = SimpleLoc.TrySimplify(LocManager.Instance.Language switch
             {
-                "zhs" or "zht" or "zh" => "#本回合和下回合各获得 {B} 点*格挡*。",
-                _ => "#Gain {B} *Block* this turn and next turn.",
+                "zhs" or "zht" or "zh" => "#本回合和下回合各获得 !B! 点*格挡*。",
+                _ => "#Gain !B! *Block* this turn and next turn.",
             });
         }
     }
