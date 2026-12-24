@@ -2,7 +2,7 @@
   "title": "prttt's Rebalance",
   "description": "",
   "visibility": "public",
-  "changeNote": "v0.1.5 — Mainly adds card art: portraits for the new and returning cards (previously placeholders), plus power icons for Deva Form, Master Reality, Self Repair and Talk to the Hand. No gameplay changes. / 主要是增加卡图：为新增和回归的卡牌补上卡图（原为占位图），并补上天人形态、操控现实、自我修复、以拳对话的能力图标。玩法无改动。",
+  "changeNote": "v0.1.6 — Card art adapted to the Ancient card frame: Concentrate, Reaper, Bootstrap Loop and Core Surge now use full-frame Ancient portraits. Also adds the Spur power icon. No gameplay changes. / 卡图适配先古卡卡框：全神贯注、死亡收割、自举循环、核心电泳改用先古卡的全卡面卡图。另补上增生的能力图标。玩法无改动。",
   "tags": [],
   "dependencies": [3737335127],
   "contentDescriptors": []
