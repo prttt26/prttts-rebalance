@@ -3,6 +3,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Orbs;
@@ -19,6 +20,15 @@ namespace Rebalance_by_sts1_revival.Rebalance_by_sts1_revivalCode.Cards.Defect;
 public sealed class DarkGather() : Rebalance_by_sts1_revivalCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override bool HasEnergyCostX => true;
+
+    // 吞噬暗影已移出卡池，直接引用机器人的原版卡图。
+    public override string PortraitPath =>
+        ImageHelper.GetImagePath("atlases/card_atlas.sprites/defect/consuming_shadow.tres");
+    protected override string PortraitPngPath =>
+        ImageHelper.GetImagePath("packed/card_portraits/defect/consuming_shadow.png");
+    public override string BetaPortraitPath =>
+        ImageHelper.GetImagePath("packed/card_portraits/defect/beta/consuming_shadow.png");
+    public override string CustomPortraitPath => PortraitPngPath;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 

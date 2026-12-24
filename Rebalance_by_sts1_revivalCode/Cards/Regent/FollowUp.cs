@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
@@ -24,6 +25,15 @@ public sealed class FollowUp() : Rebalance_by_sts1_revivalCard(1, CardType.Attac
 {
     private const int BonusEnergy = 1;
     private const int BonusDraw = 1;
+
+    // 决胜一击已移出卡池，直接引用储君的原版资源，避免通过原卡查询 Pool。
+    public override string PortraitPath =>
+        ImageHelper.GetImagePath("atlases/card_atlas.sprites/regent/knockout_blow.tres");
+    protected override string PortraitPngPath =>
+        ImageHelper.GetImagePath("packed/card_portraits/regent/knockout_blow.png");
+    public override string BetaPortraitPath =>
+        ImageHelper.GetImagePath("packed/card_portraits/regent/beta/knockout_blow.png");
+    public override string CustomPortraitPath => PortraitPngPath;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
